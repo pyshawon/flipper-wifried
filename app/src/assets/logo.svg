@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="WiFried logo: a fried, grinning cartoon head">
+  <!-- Smoke from singed curls: the board "fried" the Wi-Fi. -->
+  <g fill="none" stroke="#9a8d7e" stroke-width="12" stroke-linecap="round" opacity=".75">
+    <path d="M170 74c-18-22 14-34-4-58"/>
+    <path d="M330 62c-16-20 12-32-2-54"/>
+  </g>
+
+  <!-- Ears -->
+  <ellipse cx="104" cy="282" rx="30" ry="42" fill="#a8927a"/>
+  <ellipse cx="408" cy="282" rx="30" ry="42" fill="#a8927a"/>
+
+  <!-- Face: sallow and a little too wide -->
+  <path d="M118 236c0-86 62-130 138-130s138 44 138 130c0 104-50 196-138 196S118 340 118 236z" fill="#c2ab90"/>
+
+  <!-- Curly hair: a mass of bumps, ember-edged where it got singed -->
+  <path d="M96 250c-30-40-14-96 22-112-6-44 36-78 74-64 18-38 74-48 102-20 36-20 84 4 88 44 40 6 60 56 36 92 20 26 10 58-12 66-8-50-34-84-74-96-44 12-104 12-150-6-40 16-66 52-70 100-10 0-14-2-16-4z" fill="#2a221c"/>
+  <g fill="#2a221c" stroke="#ff5a1f" stroke-width="7">
+    <circle cx="152" cy="96" r="30"/>
+    <circle cx="214" cy="70" r="32"/>
+    <circle cx="282" cy="64" r="32"/>
+    <circle cx="346" cy="88" r="30"/>
+    <circle cx="390" cy="140" r="28"/>
+    <circle cx="118" cy="150" r="28"/>
+    <circle cx="406" cy="200" r="24"/>
+    <circle cx="100" cy="206" r="24"/>
+  </g>
+  <path d="M96 250c-30-40-14-96 22-112-6-44 36-78 74-64 18-38 74-48 102-20 36-20 84 4 88 44 40 6 60 56 36 92 20 26 10 58-12 66-8-50-34-84-74-96-44 12-104 12-150-6-40 16-66 52-70 100-10 0-14-2-16-4z" fill="#2a221c"/>
+
+  <!-- Brows: heavy, one cocked -->
+  <path d="M160 222l66 14" stroke="#2a221c" stroke-width="16" stroke-linecap="round"/>
+  <path d="M290 238l64-24" stroke="#2a221c" stroke-width="16" stroke-linecap="round"/>
+
+  <!-- Eyes: hollow sockets, mismatched, with ember pupils -->
+  <ellipse cx="198" cy="268" rx="34" ry="30" fill="#1a1714"/>
+  <ellipse cx="318" cy="272" rx="26" ry="24" fill="#1a1714"/>
+  <path d="M164 300c20 14 50 14 70 0" fill="none" stroke="#8a735c" stroke-width="6" stroke-linecap="round"/>
+  <path d="M292 300c16 10 36 10 52 0" fill="none" stroke="#8a735c" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="204" cy="272" r="9" fill="#ff5a1f"/>
+  <circle cx="312" cy="276" r="6" fill="#e3a33b"/>
+
+  <!-- Nose -->
+  <path d="M256 280c-6 22-16 36-4 44" fill="none" stroke="#8a735c" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- Stubble -->
+  <g fill="#5a4a3c">
+    <circle cx="160" cy="352" r="4"/><circle cx="176" cy="372" r="4"/><circle cx="148" cy="330" r="4"/>
+    <circle cx="352" cy="352" r="4"/><circle cx="336" cy="372" r="4"/><circle cx="364" cy="330" r="4"/>
+    <circle cx="196" cy="392" r="4"/><circle cx="316" cy="392" r="4"/>
+  </g>
+
+  <!-- Goatee and moustache -->
+  <path d="M204 340c28-12 76-12 104 0" fill="none" stroke="#2a221c" stroke-width="14" stroke-linecap="round"/>
+  <path d="M214 388c14 8 70 8 84 0l-14 34-8-10-8 28-8-26-8 26-8-28-8 10z" fill="#2a221c"/>
+
+  <!-- Grin: too wide, stitched shut -->
+  <path d="M176 360c40 22 120 22 160 0" fill="none" stroke="#1a1714" stroke-width="8" stroke-linecap="round"/>
+  <g stroke="#1a1714" stroke-width="6" stroke-linecap="round">
+    <path d="M196 358l-4 16"/><path d="M222 364l-2 16"/><path d="M248 367v16"/>
+    <path d="M274 367v16"/><path d="M300 364l2 16"/><path d="M324 358l4 16"/>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+App(
+    appid="wifried_bridge",
+    name="WiFried Bridge",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="wifried_bridge_app",
+    requires=["gui", "bt", "expansion"],
+    stack_size=2 * 1024,
+    fap_category="GPIO",
+    fap_icon="wifried_10px.png",
+    fap_version="1.0",
+    fap_description="Bluetooth bridge between the WiFried Android app and a Marauder board on the GPIO header.",
+    fap_author="pyshawon",
+    fap_weburl="https://github.com/pyshawon/flipper-wifried",
+)

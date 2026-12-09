@@ -1,0 +1,54 @@
+name: Bug report
+description: Something does not work as described.
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting! Please fill in every field so we can reproduce it.
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      options: [Android app, Flipper bridge app, Docs, Not sure]
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations: {required: true}
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open WiFried Bridge\n2. Connect from the app\n3. ..."
+    validations: {required: true}
+  - type: input
+    id: flipper
+    attributes:
+      label: Flipper firmware
+      placeholder: Unleashed unlshd-095
+    validations: {required: true}
+  - type: input
+    id: board
+    attributes:
+      label: Board and board firmware
+      placeholder: Scout Lite, Marauder v1.18.0
+    validations: {required: true}
+  - type: input
+    id: client
+    attributes:
+      label: Phone, Android version and WiFried version
+      placeholder: Pixel 8, Android 16, WiFried 1.0.0
+    validations: {required: true}
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Remove network names, MAC addresses and locations that are not yours.
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Confirmation
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true

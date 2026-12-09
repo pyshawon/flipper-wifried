@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" width="560" height="260" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="Flipper Zero running the WiFried Bridge app">
+  <title>Flipper Zero — runs the WiFried Bridge (.fap)</title>
+  <!-- GPIO header along the top -->
+  <g fill="#e7b73a" stroke="#9c7b22" stroke-width="1">
+    <rect x="70" y="18" width="8" height="20" rx="2"/><rect x="90" y="18" width="8" height="20" rx="2"/>
+    <rect x="110" y="18" width="8" height="20" rx="2"/><rect x="130" y="18" width="8" height="20" rx="2"/>
+    <rect x="150" y="18" width="8" height="20" rx="2"/><rect x="170" y="18" width="8" height="20" rx="2"/>
+    <rect x="190" y="18" width="8" height="20" rx="2"/><rect x="210" y="18" width="8" height="20" rx="2"/>
+    <rect x="230" y="18" width="8" height="20" rx="2"/><rect x="250" y="18" width="8" height="20" rx="2"/>
+  </g>
+  <!-- body -->
+  <rect x="40" y="36" width="480" height="196" rx="40" fill="#f3f4f6" stroke="#d3d7dd" stroke-width="2"/>
+  <rect x="40" y="36" width="480" height="196" rx="40" fill="url(#g)" opacity="0.5"/>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e7eaee"/></linearGradient></defs>
+  <!-- screen -->
+  <rect x="70" y="72" width="210" height="124" rx="10" fill="#ff8a3d"/>
+  <rect x="80" y="82" width="190" height="104" rx="6" fill="#f8923f"/>
+  <g fill="#3a2410" font-family="ui-monospace, monospace" font-size="12" font-weight="700">
+    <text x="90" y="104">WiFried Bridge</text>
+    <text x="90" y="126">BLE  ready</text>
+    <text x="90" y="148">UART 115200</text>
+    <text x="90" y="170">&gt; passing bytes</text>
+  </g>
+  <!-- directional pad -->
+  <circle cx="400" cy="134" r="60" fill="#ff8a3d"/>
+  <circle cx="400" cy="134" r="26" fill="#f3f4f6" stroke="#e2862f" stroke-width="3"/>
+  <!-- back button -->
+  <circle cx="470" cy="186" r="18" fill="#ff8a3d"/>
+  <!-- LED dot -->
+  <circle cx="330" cy="130" r="4" fill="#c9ccd1"/>
+  <!-- wordmark -->
+  <text x="150" y="222" fill="#ff8a3d" font-size="30" font-weight="800" letter-spacing="3" text-anchor="middle">FLIPPER</text>
+</svg>

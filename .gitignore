@@ -1,0 +1,37 @@
+# Private working notes
+HANDOFF.md
+
+# Obsolete pre-rebuild web app (kept locally, not published)
+dashboard/
+
+# Flipper build output
+firmware/**/dist/
+firmware/**/.vscode/
+firmware/**/.clang-format
+firmware/**/.editorconfig
+firmware/**/.gitignore
+
+# Node
+node_modules/
+
+# Android build output and generated files (see also app/android/.gitignore)
+app/android/app/src/main/assets/public/
+app/android/local.properties
+*.apk
+*.aab
+*.idsig
+
+# Signing keys and secrets: never commit these
+*.jks
+*.keystore
+*.p12
+*.pem
+keystore.properties
+signing.properties
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/

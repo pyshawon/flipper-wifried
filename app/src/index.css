@@ -1,0 +1,171 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@font-face {
+    font-family: 'Chakra Petch';
+    src: url('./assets/fonts/chakra-petch-500.woff2') format('woff2');
+    font-weight: 500;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Chakra Petch';
+    src: url('./assets/fonts/chakra-petch-600.woff2') format('woff2');
+    font-weight: 600;
+    font-display: swap;
+}
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-display: 'Chakra Petch', var(--font-sans);
+    --color-success: var(--success);
+    --font-sans: 'Geist Variable', sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    /* Light: clean white with warm greys. Ember is the one accent; signal is heat. */
+    --background: oklch(0.99 0.003 60);
+    --foreground: oklch(0.21 0.012 45);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.21 0.012 45);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.21 0.012 45);
+    --primary: oklch(0.6 0.2 37);
+    --primary-foreground: oklch(0.99 0.005 60);
+    --secondary: oklch(0.955 0.006 60);
+    --secondary-foreground: oklch(0.25 0.012 45);
+    --muted: oklch(0.955 0.006 60);
+    --muted-foreground: oklch(0.5 0.014 50);
+    --accent: oklch(0.95 0.025 45);
+    --accent-foreground: oklch(0.35 0.1 37);
+    --destructive: oklch(0.57 0.22 27);
+    --success: oklch(0.56 0.13 155);
+    --border: oklch(0.915 0.007 60);
+    --input: oklch(0.89 0.008 60);
+    --ring: oklch(0.6 0.2 37 / 55%);
+    --chart-1: oklch(0.6 0.2 37);
+    --chart-2: oklch(0.72 0.15 70);
+    --chart-3: oklch(0.58 0.07 245);
+    --chart-4: oklch(0.56 0.13 155);
+    --chart-5: oklch(0.5 0.014 50);
+    --radius: 0.75rem;
+    --sidebar: oklch(0.985 0.003 60);
+    --sidebar-foreground: oklch(0.21 0.012 45);
+    --sidebar-primary: oklch(0.6 0.2 37);
+    --sidebar-primary-foreground: oklch(0.99 0.005 60);
+    --sidebar-accent: oklch(0.955 0.006 60);
+    --sidebar-accent-foreground: oklch(0.25 0.012 45);
+    --sidebar-border: oklch(0.915 0.007 60);
+    --sidebar-ring: oklch(0.6 0.2 37 / 55%);
+}
+
+.dark {
+    /* Dark: warm charcoal, not pure black, so long sessions are easy on the eyes. */
+    --background: oklch(0.165 0.008 50);
+    --foreground: oklch(0.95 0.01 70);
+    --card: oklch(0.205 0.009 50);
+    --card-foreground: oklch(0.95 0.01 70);
+    --popover: oklch(0.225 0.01 50);
+    --popover-foreground: oklch(0.95 0.01 70);
+    --primary: oklch(0.69 0.2 40);
+    --primary-foreground: oklch(0.17 0.01 45);
+    --secondary: oklch(0.265 0.01 50);
+    --secondary-foreground: oklch(0.95 0.01 70);
+    --muted: oklch(0.265 0.01 50);
+    --muted-foreground: oklch(0.7 0.015 60);
+    --accent: oklch(0.29 0.04 42);
+    --accent-foreground: oklch(0.86 0.09 50);
+    --destructive: oklch(0.68 0.19 25);
+    --success: oklch(0.74 0.14 155);
+    --border: oklch(1 0 0 / 9%);
+    --input: oklch(1 0 0 / 14%);
+    --ring: oklch(0.69 0.2 40 / 55%);
+    --chart-1: oklch(0.69 0.2 40);
+    --chart-2: oklch(0.8 0.15 75);
+    --chart-3: oklch(0.66 0.07 245);
+    --chart-4: oklch(0.74 0.14 155);
+    --chart-5: oklch(0.7 0.015 60);
+    --sidebar: oklch(0.205 0.009 50);
+    --sidebar-foreground: oklch(0.95 0.01 70);
+    --sidebar-primary: oklch(0.69 0.2 40);
+    --sidebar-primary-foreground: oklch(0.17 0.01 45);
+    --sidebar-accent: oklch(0.265 0.01 50);
+    --sidebar-accent-foreground: oklch(0.95 0.01 70);
+    --sidebar-border: oklch(1 0 0 / 9%);
+    --sidebar-ring: oklch(0.69 0.2 40 / 55%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    overscroll-behavior-y: none;
+  }
+  /* Numbers that update live keep their width, so rows don't jitter. */
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+/* Live indicator: a soft ember pulse. Off for people who ask for less motion. */
+@keyframes live-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--primary) 55%, transparent); }
+  100% { box-shadow: 0 0 0 8px transparent; }
+}
+.live-dot {
+  width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--primary);
+  animation: live-pulse 1.6s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-dot { animation: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* Safe areas: env() in current WebViews, Capacitor's injected variables in older ones. */
+.pt-safe { padding-top: max(env(safe-area-inset-top), var(--safe-area-inset-top, 0px)); }
+.pb-safe { padding-bottom: max(env(safe-area-inset-bottom), var(--safe-area-inset-bottom, 0px)); }

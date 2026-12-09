@@ -1,0 +1,91 @@
+apply plugin: 'com.android.application'
+
+import groovy.json.JsonSlurper
+
+// Single source of truth for the version: app/package.json "version" (e.g. 1.2.3).
+// versionCode = major*10000 + minor*100 + patch, so 1.0.0 -> 10000.
+def appVersion = new JsonSlurper().parse(file('../../package.json')).version as String
+// Pre-release suffixes (1.0.0-beta.1) are rejected: they would share a versionCode with
+// the final release and break upgrades. Ship betas as a patch bump instead.
+if (!(appVersion ==~ /\d+\.\d+\.\d+/)) {
+    throw new GradleException("package.json version must be plain MAJOR.MINOR.PATCH (no pre-release suffix), got: ${appVersion}")
+}
+def versionParts = appVersion.tokenize('.').collect { it as int }
+if (versionParts[1] > 99 || versionParts[2] > 99) {
+    throw new GradleException("package.json minor and patch must be below 100, got: ${appVersion}")
+}
+def appVersionCode = versionParts[0] * 10000 + versionParts[1] * 100 + versionParts[2]
+
+// Release signing comes from environment variables or Gradle properties
+// (-P or ~/.gradle/gradle.properties). Nothing secret is stored in the repo.
+// Without them, assembleRelease produces an unsigned APK.
+def signingValue = { String name -> System.getenv(name) ?: (project.findProperty(name) as String) }
+def releaseStoreFile = signingValue('WIFRIED_KEYSTORE')
+def releaseSigningReady = releaseStoreFile && signingValue('WIFRIED_KEYSTORE_PASSWORD') && signingValue('WIFRIED_KEY_ALIAS')
+
+android {
+    namespace = "io.github.pyshawon.wifried"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "io.github.pyshawon.wifried"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode appVersionCode
+        versionName appVersion
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        release {
+            if (releaseSigningReady) {
+                storeFile file(releaseStoreFile)
+                storePassword signingValue('WIFRIED_KEYSTORE_PASSWORD')
+                keyAlias signingValue('WIFRIED_KEY_ALIAS')
+                keyPassword signingValue('WIFRIED_KEY_PASSWORD') ?: signingValue('WIFRIED_KEYSTORE_PASSWORD')
+            }
+        }
+    }
+    // One universal APK (no ABI or density splits) so it installs on every supported device.
+    buildTypes {
+        release {
+            if (releaseSigningReady) {
+                signingConfig signingConfigs.release
+            }
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    implementation project(':capacitor-cordova-android-plugins')
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

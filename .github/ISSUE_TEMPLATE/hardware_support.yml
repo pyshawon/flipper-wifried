@@ -1,0 +1,20 @@
+name: Hardware support
+description: Ask for support for another Marauder board or Flipper firmware.
+labels: ["hardware", "needs-triage"]
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Board or firmware
+      placeholder: e.g. Flipper Wi-Fi devboard (ESP32-S2), Momentum mntm-010
+    validations: {required: true}
+  - type: textarea
+    id: info
+    attributes:
+      label: Output of the board's `info` command
+      render: text
+  - type: textarea
+    id: works
+    attributes:
+      label: What works and what does not?
+    validations: {required: true}

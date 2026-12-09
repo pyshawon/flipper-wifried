@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 360" width="660" height="360" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="PINGEQUA Scout Lite ESP32 Wi-Fi and GPS board">
+  <title>PINGEQUA Scout Lite — ESP32 Marauder board with GPS</title>
+  <!-- PCB -->
+  <rect x="30" y="40" width="600" height="250" rx="18" fill="#0c0f14" stroke="#2b3240" stroke-width="2"/>
+  <!-- silk traces -->
+  <g stroke="#1c2633" stroke-width="2" fill="none" opacity="0.8">
+    <path d="M250 110 H430 M250 130 H410 M250 150 H440 M470 110 V200 M150 230 H560"/>
+  </g>
+  <!-- mounting holes -->
+  <g fill="#05070a" stroke="#39414f" stroke-width="2">
+    <circle cx="58" cy="68" r="8"/><circle cx="602" cy="68" r="8"/>
+    <circle cx="58" cy="262" r="8"/><circle cx="602" cy="262" r="8"/>
+  </g>
+  <!-- GPS patch antenna -->
+  <rect x="70" y="86" width="120" height="118" rx="6" fill="#f4f5f7" stroke="#c7ccd4" stroke-width="2"/>
+  <rect x="150" y="96" width="30" height="30" fill="#14181e"/><!-- QR -->
+  <g fill="#14181e" font-size="13" font-weight="700">
+    <text x="82" y="150" transform="rotate(-90 82 150)">L86-M33</text>
+  </g>
+  <text x="128" y="190" fill="#1a1f27" font-size="22" font-weight="800" text-anchor="middle">L86</text>
+  <circle cx="128" cy="150" r="9" fill="#9aa4b2"/>
+  <!-- branding -->
+  <text x="330" y="96" fill="#ffffff" font-size="30" font-weight="800" letter-spacing="1">PINGEQUA</text>
+  <text x="330" y="124" fill="#ff8a3d" font-size="20" font-weight="700">SCOUT Lite</text>
+  <text x="330" y="146" fill="#9aa4b2" font-size="12">WiFi · GPS · Logging</text>
+  <text x="330" y="162" fill="#5f6a7a" font-size="11">Wireless Research Platform</text>
+  <!-- ESP32 shielded module -->
+  <rect x="455" y="150" width="110" height="92" rx="4" fill="#c9ccd1" stroke="#9aa0a8" stroke-width="2"/>
+  <rect x="463" y="158" width="94" height="76" rx="2" fill="none" stroke="#8b9198" stroke-width="1.5"/>
+  <text x="510" y="200" fill="#4a4f56" font-size="10" font-weight="700" text-anchor="middle" transform="rotate(90 510 200)">ESP32-C5</text>
+  <!-- u.FL to SMA pigtail -->
+  <path d="M556 168 C600 150 610 150 626 176" fill="none" stroke="#111418" stroke-width="7" stroke-linecap="round"/>
+  <rect x="612" y="168" width="34" height="22" rx="4" fill="#d8b24a" stroke="#a8862f" stroke-width="2"/>
+  <!-- USB-C -->
+  <rect x="300" y="248" width="60" height="30" rx="8" fill="#cfd3d8" stroke="#9aa0a8" stroke-width="2"/>
+  <rect x="308" y="256" width="44" height="14" rx="7" fill="#6b7280"/>
+  <!-- pin header -->
+  <g fill="#e7b73a" stroke="#9c7b22" stroke-width="1">
+    <g>
+      <rect x="120" y="268" width="9" height="26" rx="2"/><rect x="140" y="268" width="9" height="26" rx="2"/>
+      <rect x="160" y="268" width="9" height="26" rx="2"/><rect x="180" y="268" width="9" height="26" rx="2"/>
+      <rect x="200" y="268" width="9" height="26" rx="2"/><rect x="220" y="268" width="9" height="26" rx="2"/>
+      <rect x="240" y="268" width="9" height="26" rx="2"/>
+    </g>
+    <g>
+      <rect x="400" y="268" width="9" height="26" rx="2"/><rect x="420" y="268" width="9" height="26" rx="2"/>
+      <rect x="440" y="268" width="9" height="26" rx="2"/><rect x="460" y="268" width="9" height="26" rx="2"/>
+      <rect x="480" y="268" width="9" height="26" rx="2"/><rect x="500" y="268" width="9" height="26" rx="2"/>
+      <rect x="520" y="268" width="9" height="26" rx="2"/><rect x="540" y="268" width="9" height="26" rx="2"/>
+    </g>
+  </g>
+  <!-- small SMD components -->
+  <g fill="#2a3340">
+    <rect x="210" y="200" width="16" height="9" rx="1"/><rect x="235" y="205" width="16" height="9" rx="1"/>
+    <rect x="260" y="210" width="16" height="9" rx="1"/><rect x="300" y="196" width="22" height="12" rx="1"/>
+  </g>
+  <!-- labels -->
+  <g fill="#8b93a1" font-size="12" font-weight="600">
+    <text x="70" y="82">GPS</text>
+    <text x="230" y="66">GPS FIX</text>
+    <text x="70" y="250">PWR</text>
+    <text x="400" y="235">BOOT</text>
+    <text x="605" y="150" text-anchor="end">WiFi</text>
+  </g>
+  <rect x="226" y="56" width="26" height="12" rx="3" fill="none" stroke="#4a5362" stroke-width="1.5"/>
+</svg>

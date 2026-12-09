@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest an idea for WiFried.
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+    validations: {required: true}
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: Which board command(s) does it use? What should the screen look like?
+    validations: {required: true}
+  - type: textarea
+    id: learning
+    attributes:
+      label: What does a user learn from it?
+      description: This is an educational project; explain the learning value.
+    validations: {required: true}
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Authorized use
+      options:
+        - label: This feature is meant for equipment I own or am authorized to test, and keeps the "my lab" guardrail.
+          required: true

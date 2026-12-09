@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    name: App (tests, types, lint, debug APK)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: npm ci
+      - name: Unit tests
+        run: npm test
+      - name: Type check
+        run: npx tsc -b
+      - name: Lint
+        run: npm run lint
+      - name: Build debug APK
+        run: npm run android:apk
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wifried-debug-apk
+          path: app/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+  flipper:
+    name: Flipper app (.fap)
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        sdk:
+          - name: unleashed-095
+            url: https://github.com/DarkFlippers/unleashed-firmware/releases/download/unlshd-095/flipper-z-f7-sdk-unlshd-095.zip
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build with ufbt
+        id: build
+        uses: flipperdevices/flipperzero-ufbt-action@v0.1
+        with:
+          app-dir: firmware/wifried_bridge
+          sdk-url: ${{ matrix.sdk.url }}
+          sdk-hw-target: f7
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wifried_bridge-${{ matrix.sdk.name }}
+          path: firmware/wifried_bridge/dist/wifried_bridge.fap
+          if-no-files-found: error
