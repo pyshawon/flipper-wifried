@@ -15,6 +15,39 @@ Bluetooth. No cables, no laptop, and no custom firmware on the board.
 > other people's connections and emergency calls. You alone are responsible for how you use
 > this software. See [Legal and ethical use](#legal-and-ethical-use).
 
+## Video guide
+
+<p align="center">
+  <a href="docs/media/wifried-guide.mp4"><img src="docs/media/video-thumb.png" width="320" alt="WiFried video guide"></a>
+  <br>
+  <a href="docs/media/wifried-guide.mp4"><b>▶ Watch the 5-minute tour of every screen</b></a>
+</p>
+
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/01-home.png" width="200" alt="Home screen"><br><sub>Home</sub></td>
+    <td align="center"><img src="docs/screenshots/02-scan-live.png" width="200" alt="Live Wi-Fi scan"><br><sub>Scan: live channels</sub></td>
+    <td align="center"><img src="docs/screenshots/03-scan-airspace-report.png" width="200" alt="Airspace report"><br><sub>Scan: airspace report</sub></td>
+    <td align="center"><img src="docs/screenshots/04-drive-wardrive.png" width="200" alt="Wardriving with GPS"><br><sub>Drive: wardrive with GPS</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/05-detect-bluetooth.png" width="200" alt="Bluetooth detector"><br><sub>Detect: Bluetooth</sub></td>
+    <td align="center"><img src="docs/screenshots/06-detect-drones.png" width="200" alt="Drone Remote ID detector"><br><sub>Detect: drones</sub></td>
+    <td align="center"><img src="docs/screenshots/07-lab-consent.png" width="200" alt="Lab consent"><br><sub>Lab: consent first</sub></td>
+    <td align="center"><img src="docs/screenshots/08-lab-test-confirm.png" width="200" alt="Lab test confirmation"><br><sub>Lab: test explained</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/09-lab-broadcast-warning.png" width="200" alt="Broadcast tool warning"><br><sub>Lab: broadcast warning</sub></td>
+    <td align="center"><img src="docs/screenshots/10-more-board.png" width="200" alt="Board info and settings"><br><sub>More: board and settings</sub></td>
+    <td align="center"><img src="docs/screenshots/11-light-mode.png" width="200" alt="Light mode"><br><sub>Light mode</sub></td>
+    <td align="center"><img src="docs/screenshots/12-console-about.png" width="200" alt="Console and about"><br><sub>Console and about</sub></td>
+  </tr>
+</table>
+
+## How it works
+
 ```
    ┌──────────────┐   Bluetooth LE    ┌──────────────┐   UART 115200    ┌──────────────┐
    │ Android phone│ ◀───────────────▶ │ Flipper Zero │ ◀──────────────▶ │  Wi-Fi board │
