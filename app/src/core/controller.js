@@ -52,7 +52,7 @@ export function toast(message, kind = 'info') {
 export async function openExternal(url) {
   try {
     const { completed } = await AppLauncher.openUrl({ url });
-    if (!completed) toast("Couldn't open the link — no browser found on this device.", 'error');
+    if (!completed) toast("Couldn't open the link. No browser found on this device.", 'error');
   } catch {
     toast("Couldn't open the link.", 'error');
   }

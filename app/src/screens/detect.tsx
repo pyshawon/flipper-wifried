@@ -15,7 +15,7 @@ const DETECTORS = [
   { id: 'flipper', name: 'Flippers', short: 'Flippers', Icon: Radio, cmd: 'sniffbt -t flipper', bt: true, learn: 'Other Flipper Zeros advertising over Bluetooth.' },
   { id: 'skim', name: 'Card skimmers', short: 'Skimmers', Icon: CreditCard, cmd: 'sniffskim', bt: false, learn: 'Bluetooth modules often hidden inside card skimmers.' },
   { id: 'deauth', name: 'Deauth attacks', short: 'Deauth', Icon: WifiOff, cmd: 'sniffdeauth', bt: false, learn: 'Someone knocking devices off Wi-Fi near you.' },
-  { id: 'probe', name: 'Probe requests', short: 'Probes', Icon: RadioTower, cmd: 'sniffprobe', bt: false, learn: "Phones nearby calling out for networks they've joined before — the names can hint at where someone has been." },
+  { id: 'probe', name: 'Probe requests', short: 'Probes', Icon: RadioTower, cmd: 'sniffprobe', bt: false, learn: "Phones nearby calling out for networks they've joined before. The names can hint at where someone has been." },
   { id: 'pwn', name: 'Pwnagotchis', short: 'Pwnagotchi', Icon: Bot, cmd: 'sniffpwn', bt: false, learn: 'Pwnagotchi devices collecting Wi-Fi handshakes nearby.' },
   { id: 'pineapple', name: 'Wi-Fi Pineapples', short: 'Pineapple', Icon: Wifi, cmd: 'sniffpinescan', bt: false, learn: 'A Wi-Fi Pineapple or similar rogue access point impersonating networks nearby.' },
   { id: 'karma', name: 'Karma attacks', short: 'Karma', Icon: Users, cmd: 'sniffmultissid', bt: false, learn: 'An access point answering to many network names at once, the sign of a Karma/MANA attack luring devices in.' },

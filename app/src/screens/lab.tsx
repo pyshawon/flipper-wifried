@@ -51,16 +51,16 @@ const CASTS = {
   beaconflood: {
     name: 'Fake network flood', short: 'Random SSIDs', seconds: 30, Icon: Waypoints,
     what: 'Fills the Wi-Fi list with a flood of made-up network names, so the real ones get buried in noise.',
-    fix: 'Nothing to fix — it is clutter, not a break-in. It shows how easily the airwaves fill up.',
+    fix: 'Nothing to fix. It is clutter, not a break-in. It shows how easily the airwaves fill up.',
   },
   rickroll: {
     name: 'Rickroll networks', short: 'Rickroll beacon', seconds: 30, Icon: Music,
-    what: 'The joke version of the flood — the fake network names spell out the lyrics to a certain song.',
+    what: 'The joke version of the flood: the fake network names spell out the lyrics to a certain song.',
     fix: 'Harmless. A fun way to watch beacon spam land in your own Wi-Fi list.',
   },
   blespam: {
     name: 'Bluetooth pairing spam', short: 'BLE spam', seconds: 30, Icon: Bluetooth,
-    what: 'Pops fake pairing and notification prompts on nearby phones — the Apple, Android and Windows "connect?" popups.',
+    what: 'Pops fake pairing and notification prompts on nearby phones, like the Apple, Android and Windows "connect?" popups.',
     fix: 'Turning Bluetooth off on the phone stops the popups. It is an annoyance, not a hack.',
   },
 } as const
@@ -233,7 +233,7 @@ function BroadcastSection({ onRun }: { onRun: (t: CastId) => void }) {
       <div className="flex items-start gap-3 border-b border-destructive/20 bg-destructive/5 p-4">
         <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-destructive/15 text-destructive"><Siren className="size-5" /></span>
         <p className="text-sm text-muted-foreground">
-          These transmit to <span className="font-medium text-foreground">every device in range</span>, not just your own — a neighbour's phone can't opt out. Run them only when you know nobody else is nearby.
+          These transmit to <span className="font-medium text-foreground">every device in range</span>, not just your own. A neighbour's phone can't opt out. Run them only when you know nobody else is nearby.
         </p>
       </div>
       <ul className="divide-y">
@@ -328,7 +328,7 @@ function ConfirmRun({ pending, onClose }: { pending: Pending | null; onClose: ()
               {isCast && (
                 <p className="flex items-start gap-2 rounded-xl border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
                   <Siren className="mt-0.5 size-4 shrink-0" />
-                  <span>This hits every nearby device, not just yours — a neighbour's phone can't opt out. Only run it when nobody else is in range.</span>
+                  <span>This hits every nearby device, not just yours. A neighbour's phone can't opt out. Only run it when nobody else is in range.</span>
                 </p>
               )}
               <p className="rounded-xl bg-accent p-3 text-sm text-accent-foreground">{meta.fix}</p>
@@ -341,7 +341,7 @@ function ConfirmRun({ pending, onClose }: { pending: Pending | null; onClose: ()
                     aria-invalid={macBad} className={macBad ? 'border-destructive' : ''} />
                   <p className="text-xs text-muted-foreground">
                     {macErr ? macErr
-                      : 'Leave blank to broadcast — which modern phones ignore. Enter one of your own devices’ Wi-Fi MAC to actually knock it off. Find it in that device’s Wi-Fi settings.'}
+                      : 'Leave blank to broadcast, which modern phones ignore. Enter one of your own devices’ Wi-Fi MAC to actually knock it off. Find it in that device’s Wi-Fi settings.'}
                   </p>
                 </div>
               )}
