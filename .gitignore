@@ -1,9 +1,6 @@
 # Private working notes
 HANDOFF.md
 
-# Obsolete pre-rebuild web app (kept locally, not published)
-dashboard/
-
 # Flipper build output
 firmware/**/dist/
 firmware/**/.vscode/
