@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-09
+
+### Changed
+
+- Reworded in-app text in the Lab and Detect screens and one error message to drop
+  em-dashes. No behaviour changes; the Flipper bridge app is unchanged (still 1.0).
+
 ## [1.0.0] - 2026-12-09
 
 First public release.
@@ -37,5 +44,6 @@ First public release.
 
 - The earlier browser-only PWA (`dashboard/`), replaced by the Android app.
 
-[Unreleased]: https://github.com/pyshawon/flipper-wifried/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/pyshawon/flipper-wifried/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/pyshawon/flipper-wifried/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/pyshawon/flipper-wifried/releases/tag/v1.0.0
